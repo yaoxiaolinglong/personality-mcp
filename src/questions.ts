@@ -1,8 +1,9 @@
 import { Question, QuestionBank } from './types.js';
 
-// Simplified Test Questions (28 questions, 7 per dimension pair)
-const simplifiedQuestions: Question[] = [
-  // E vs I (Extraversion vs Introversion)
+// ============================================================
+// MBTI 简化版 (28题，原版保留)
+// ============================================================
+const mbtiSimplifiedQuestions: Question[] = [
   { id: 1, text: "我在社交聚会上感到精力充沛", dimension: 'E' },
   { id: 2, text: "独处时我能更好地恢复精力", dimension: 'I' },
   { id: 3, text: "我喜欢成为众人关注的焦点", dimension: 'E' },
@@ -10,8 +11,6 @@ const simplifiedQuestions: Question[] = [
   { id: 5, text: "我倾向于先说后想", dimension: 'E' },
   { id: 6, text: "我需要时间独自思考后再表达观点", dimension: 'I' },
   { id: 7, text: "我很容易结识新朋友", dimension: 'E' },
-
-  // S vs N (Sensing vs Intuition)
   { id: 8, text: "我更关注具体的事实和细节", dimension: 'S' },
   { id: 9, text: "我喜欢探索抽象概念和可能性", dimension: 'N' },
   { id: 10, text: "我倾向于按部就班地完成任务", dimension: 'S' },
@@ -19,8 +18,6 @@ const simplifiedQuestions: Question[] = [
   { id: 12, text: "我更信任实际经验而非理论", dimension: 'S' },
   { id: 13, text: "我喜欢探索事物背后的深层含义", dimension: 'N' },
   { id: 14, text: "我注重眼前的实际问题", dimension: 'S' },
-
-  // T vs F (Thinking vs Feeling)
   { id: 15, text: "做决定时，我更看重逻辑分析", dimension: 'T' },
   { id: 16, text: "做决定时，我会优先考虑对他人的影响", dimension: 'F' },
   { id: 17, text: "我认为客观公正比人情更重要", dimension: 'T' },
@@ -28,8 +25,6 @@ const simplifiedQuestions: Question[] = [
   { id: 19, text: "批评他人时我能保持直接和客观", dimension: 'T' },
   { id: 20, text: "我倾向于寻求和谐，避免冲突", dimension: 'F' },
   { id: 21, text: "我更看重效率而非人际关系", dimension: 'T' },
-
-  // J vs P (Judging vs Perceiving)
   { id: 22, text: "我喜欢提前制定详细计划", dimension: 'J' },
   { id: 23, text: "我更喜欢保持灵活，随机应变", dimension: 'P' },
   { id: 24, text: "截止日期临近时我会感到焦虑", dimension: 'J' },
@@ -39,65 +34,52 @@ const simplifiedQuestions: Question[] = [
   { id: 28, text: "有序的环境让我感到舒适", dimension: 'J' },
 ];
 
-// Cognitive Function Test Questions (48 questions, 6 per function)
-const cognitiveQuestions: Question[] = [
-  // Ne (Extraverted Intuition) - 探索可能性，发散思维
+// ============================================================
+// MBTI 认知功能版 (48题，原版保留)
+// ============================================================
+const mbtiCognitiveQuestions: Question[] = [
   { id: 101, text: "我喜欢头脑风暴，想出各种创意点子", cognitiveFunction: 'Ne' },
   { id: 102, text: "我经常看到事物之间意想不到的联系", cognitiveFunction: 'Ne' },
   { id: 103, text: "我倾向于同时探索多个想法和项目", cognitiveFunction: 'Ne' },
   { id: 104, text: "我喜欢讨论抽象概念和理论可能性", cognitiveFunction: 'Ne' },
   { id: 105, text: "我容易对新奇的想法感到兴奋", cognitiveFunction: 'Ne' },
   { id: 106, text: "我善于发现问题的多种解决方案", cognitiveFunction: 'Ne' },
-
-  // Ni (Introverted Intuition) - 洞察本质，预见未来
   { id: 107, text: "我经常有突如其来的深刻领悟", cognitiveFunction: 'Ni' },
   { id: 108, text: "我能预见事情的长远发展趋势", cognitiveFunction: 'Ni' },
   { id: 109, text: "我倾向于寻找事物的深层意义", cognitiveFunction: 'Ni' },
   { id: 110, text: "我有强烈的直觉，知道事情会如何发展", cognitiveFunction: 'Ni' },
   { id: 111, text: "我喜欢专注于一个深刻的想法或愿景", cognitiveFunction: 'Ni' },
   { id: 112, text: "我擅长将复杂信息整合成统一的理解", cognitiveFunction: 'Ni' },
-
-  // Se (Extraverted Sensing) - 感知当下，行动导向
   { id: 113, text: "我喜欢体验感官刺激和新鲜体验", cognitiveFunction: 'Se' },
   { id: 114, text: "我能快速注意到环境中的变化", cognitiveFunction: 'Se' },
   { id: 115, text: "我更喜欢行动而非空谈", cognitiveFunction: 'Se' },
   { id: 116, text: "我活在当下，享受此刻的经历", cognitiveFunction: 'Se' },
   { id: 117, text: "我对美感和艺术细节很敏感", cognitiveFunction: 'Se' },
   { id: 118, text: "我在危机时刻能够快速反应", cognitiveFunction: 'Se' },
-
-  // Si (Introverted Sensing) - 记忆经验，重视传统
   { id: 119, text: "我依赖过去的经验来处理当前问题", cognitiveFunction: 'Si' },
   { id: 120, text: "我重视传统和既定的做事方式", cognitiveFunction: 'Si' },
   { id: 121, text: "我对细节有很好的记忆力", cognitiveFunction: 'Si' },
   { id: 122, text: "我喜欢熟悉的环境和常规", cognitiveFunction: 'Si' },
   { id: 123, text: "我会仔细比较现在和过去的经历", cognitiveFunction: 'Si' },
   { id: 124, text: "我注重保持个人习惯和仪式感", cognitiveFunction: 'Si' },
-
-  // Te (Extraverted Thinking) - 逻辑组织，高效执行
   { id: 125, text: "我擅长组织和系统化信息", cognitiveFunction: 'Te' },
   { id: 126, text: "我注重效率和生产力", cognitiveFunction: 'Te' },
   { id: 127, text: "我倾向于用客观标准评估事物", cognitiveFunction: 'Te' },
   { id: 128, text: "我喜欢制定明确的目标和计划", cognitiveFunction: 'Te' },
   { id: 129, text: "我会直接指出逻辑错误", cognitiveFunction: 'Te' },
   { id: 130, text: "我重视可衡量的结果", cognitiveFunction: 'Te' },
-
-  // Ti (Introverted Thinking) - 内在逻辑，分析框架
   { id: 131, text: "我喜欢建立自己的逻辑框架和理论", cognitiveFunction: 'Ti' },
   { id: 132, text: "我需要深入理解事物的运作原理", cognitiveFunction: 'Ti' },
   { id: 133, text: "我擅长发现逻辑不一致之处", cognitiveFunction: 'Ti' },
   { id: 134, text: "我倾向于质疑和分析既有观点", cognitiveFunction: 'Ti' },
   { id: 135, text: "我追求思维的精确性和一致性", cognitiveFunction: 'Ti' },
   { id: 136, text: "我喜欢解构复杂问题并理解其本质", cognitiveFunction: 'Ti' },
-
-  // Fe (Extraverted Feeling) - 情感和谐，关注他人
   { id: 137, text: "我很在意群体的情绪氛围", cognitiveFunction: 'Fe' },
   { id: 138, text: "我擅长让他人感到舒适和被接纳", cognitiveFunction: 'Fe' },
   { id: 139, text: "我能快速察觉他人的情绪变化", cognitiveFunction: 'Fe' },
   { id: 140, text: "我倾向于表达情感以建立联系", cognitiveFunction: 'Fe' },
   { id: 141, text: "我重视社会和谐和集体利益", cognitiveFunction: 'Fe' },
   { id: 142, text: "我会主动帮助他人解决情感问题", cognitiveFunction: 'Fe' },
-
-  // Fi (Introverted Feeling) - 内在价值，真实自我
   { id: 143, text: "我有强烈的个人价值观和道德准则", cognitiveFunction: 'Fi' },
   { id: 144, text: "我需要保持真实，忠于自我", cognitiveFunction: 'Fi' },
   { id: 145, text: "我对不公正的事情有强烈的情感反应", cognitiveFunction: 'Fi' },
@@ -106,7 +88,362 @@ const cognitiveQuestions: Question[] = [
   { id: 148, text: "我重视情感的深度而非表达", cognitiveFunction: 'Fi' },
 ];
 
+// ============================================================
+// 九型人格 (36题，每种类型4题)
+// ============================================================
+const enneagramQuestions: Question[] = [
+  { id: 2001, text: "我对事情有很高的标准，难以容忍错误和不完美", trait: '1' },
+  { id: 2002, text: "我经常感到有责任去纠正错误和改善环境", trait: '1' },
+  { id: 2003, text: "我做事讲究原则，有明确的道德底线", trait: '1' },
+  { id: 2004, text: "我不太会放松，总觉得自己还可以做得更好", trait: '1' },
+  { id: 2005, text: "我善于察觉他人的需求，并乐于提供帮助", trait: '2' },
+  { id: 2006, text: "帮助他人让我感到被需要和价值感", trait: '2' },
+  { id: 2007, text: "我有时会把自己的需求放在最后", trait: '2' },
+  { id: 2008, text: "我希望别人能因为我的付出而喜欢我", trait: '2' },
+  { id: 2009, text: "我非常在意自己的形象和成就", trait: '3' },
+  { id: 2010, text: "我喜欢设定目标并努力达成，追求卓越", trait: '3' },
+  { id: 2011, text: "我善于适应不同的社交场合，展现最好的一面", trait: '3' },
+  { id: 2012, text: "失败对我来说是难以接受的", trait: '3' },
+  { id: 2013, text: "我经常感到自己与众不同，有独特的情感深度", trait: '4' },
+  { id: 2014, text: "我喜欢通过艺术或创造性方式表达自己", trait: '4' },
+  { id: 2015, text: "我常常怀念过去或憧憬理想化的未来", trait: '4' },
+  { id: 2016, text: "我对美和深刻的情感体验有强烈的感知力", trait: '4' },
+  { id: 2017, text: "我喜欢独自思考和分析，享受知识的积累", trait: '5' },
+  { id: 2018, text: "我需要独处的时间来恢复精力", trait: '5' },
+  { id: 2019, text: "我倾向于在行动前先收集足够的信息", trait: '5' },
+  { id: 2020, text: "我更喜欢观察和分析，而不是直接参与", trait: '5' },
+  { id: 2021, text: "我经常做最坏的打算，以做好万全准备", trait: '6' },
+  { id: 2022, text: "我对信任的人或组织非常忠诚", trait: '6' },
+  { id: 2023, text: "做决定时我常常会反复权衡，犹豫不决", trait: '6' },
+  { id: 2024, text: "安全感是我生活中非常重要的因素", trait: '6' },
+  { id: 2025, text: "我总是保持积极，喜欢尝试新鲜有趣的事物", trait: '7' },
+  { id: 2026, text: "我讨厌无聊和枯燥，总在寻找下一个刺激", trait: '7' },
+  { id: 2027, text: "我有很多兴趣爱好，很难专注于一件事", trait: '7' },
+  { id: 2028, text: "我倾向于用快乐的事物转移注意力，避免负面情绪", trait: '7' },
+  { id: 2029, text: "我不怕冲突，甚至喜欢直面对抗", trait: '8' },
+  { id: 2030, text: "我习惯掌控局面，不喜欢被人支配", trait: '8' },
+  { id: 2031, text: "我有保护弱者的强烈冲动", trait: '8' },
+  { id: 2032, text: "我说话直接，不太婉转，有时会显得强势", trait: '8' },
+  { id: 2033, text: "我倾向于避免冲突，维持和谐的氛围", trait: '9' },
+  { id: 2034, text: "我很容易理解各方立场，是天生的调解者", trait: '9' },
+  { id: 2035, text: "我有时会拖延做决定，因为不想让任何人不开心", trait: '9' },
+  { id: 2036, text: "我喜欢舒适安稳的生活节奏", trait: '9' },
+];
+
+// ============================================================
+// 九型人格深度版 (72题，每种类型8题)
+// ============================================================
+const enneagramAdvancedQuestions: Question[] = [
+  ...enneagramQuestions,
+  { id: 2101, text: "我内心有一个严厉的批评者，时刻审视自己的行为", trait: '1' },
+  { id: 2102, text: "我认为休闲时间也需要被合理地规划和利用", trait: '1' },
+  { id: 2103, text: "我时常压抑自己的情绪和欲望", trait: '1' },
+  { id: 2104, text: "我相信只要足够努力，每个人都能变得更好", trait: '1' },
+  { id: 2105, text: "我享受被依赖的感觉", trait: '2' },
+  { id: 2106, text: "我有时会通过送礼或帮助来拉近关系", trait: '2' },
+  { id: 2107, text: "我很难开口说'不'", trait: '2' },
+  { id: 2108, text: "我希望所有我喜欢的人都喜欢我", trait: '2' },
+  { id: 2109, text: "我习惯把自己的价值与成就挂钩", trait: '3' },
+  { id: 2110, text: "我在人群中习惯展示最光鲜亮丽的一面", trait: '3' },
+  { id: 2111, text: "我有时分不清真实自我和社交角色", trait: '3' },
+  { id: 2112, text: "我常常同时推进多个项目以提升效率", trait: '3' },
+  { id: 2113, text: "我时常感到一种对某种缺失的渴望", trait: '4' },
+  { id: 2114, text: "我能从悲伤和忧郁中找到某种美感", trait: '4' },
+  { id: 2115, text: "我觉得别人很难真正理解我", trait: '4' },
+  { id: 2116, text: "我的情绪起伏比一般人更大", trait: '4' },
+  { id: 2117, text: "社交场合常常让我感到精力枯竭", trait: '5' },
+  { id: 2118, text: "我需要理解事物的全貌才能安心地参与", trait: '5' },
+  { id: 2119, text: "我有时觉得情感是复杂的干扰因素", trait: '5' },
+  { id: 2120, text: "我更喜欢通过书籍或互联网学习而非面对面交流", trait: '5' },
+  { id: 2121, text: "我很难完全相信任何人", trait: '6' },
+  { id: 2122, text: "我往往能看到一个想法中的所有潜在陷阱", trait: '6' },
+  { id: 2123, text: "我对权威既有依赖又有怀疑", trait: '6' },
+  { id: 2124, text: "危机时刻我往往能保持冷静和沉着", trait: '6' },
+  { id: 2125, text: "我容易对重复性的工作感到厌倦", trait: '7' },
+  { id: 2126, text: "我相信保持忙碌是避免负面情绪的好方法", trait: '7' },
+  { id: 2127, text: "我是一个'点子王'，但有时难以落地执行", trait: '7' },
+  { id: 2128, text: "我喜欢即兴发挥，讨厌被条条框框限制", trait: '7' },
+  { id: 2129, text: "我内心渴望真相，即使是痛苦的真相", trait: '8' },
+  { id: 2130, text: "我尊重那些敢于挑战我的人", trait: '8' },
+  { id: 2131, text: "我有时觉得愤怒能给我力量和方向", trait: '8' },
+  { id: 2132, text: "我倾向于主导任何我参与的团队", trait: '8' },
+  { id: 2133, text: "我不喜欢被人催着做决定", trait: '9' },
+  { id: 2134, text: "我有时会为了融入而迎合他人的想法", trait: '9' },
+  { id: 2135, text: "我可以看到几乎所有争论的双方立场", trait: '9' },
+  { id: 2136, text: "我需要花时间才能搞清楚自己真正的想法", trait: '9' },
+];
+
+// ============================================================
+// 大五人格 完整版 (50题，每维度10题)
+// ============================================================
+const bigfiveQuestions: Question[] = [
+  // O — 开放性 (10题)
+  { id: 3001, text: "我对艺术、音乐和文学作品有浓厚的兴趣", trait: 'O' },
+  { id: 3002, text: "我喜欢尝试新的食物和异国美食", trait: 'O' },
+  { id: 3003, text: "我经常思考哲学问题或人生意义", trait: 'O' },
+  { id: 3004, text: "我喜欢参观博物馆和艺术展览", trait: 'O' },
+  { id: 3005, text: "我对抽象概念和理论有自然的兴趣", trait: 'O' },
+  { id: 3006, text: "我喜欢用比喻和联想来表达思想", trait: 'O' },
+  { id: 3007, text: "我常有天马行空的想象", trait: 'O' },
+  { id: 3008, text: "我对不同的文化和生活方式充满好奇", trait: 'O' },
+  { id: 3009, text: "我能够欣赏不同风格的艺术作品", trait: 'O' },
+  { id: 3010, text: "我喜欢挑战常规思维和传统观念", trait: 'O' },
+  // C — 尽责性 (10题)
+  { id: 3011, text: "我做事有条不紊，注重细节和组织", trait: 'C' },
+  { id: 3012, text: "我会制定计划并按时完成", trait: 'C' },
+  { id: 3013, text: "我的房间或办公桌通常是整洁有序的", trait: 'C' },
+  { id: 3014, text: "我会提前为重要事项做准备", trait: 'C' },
+  { id: 3015, text: "我认为规则和程序应该被认真遵守", trait: 'C' },
+  { id: 3016, text: "我会设定目标并坚持执行直到完成", trait: 'C' },
+  { id: 3017, text: "我对工作或学业有很高的标准", trait: 'C' },
+  { id: 3018, text: "我通常准时参加约会和会议", trait: 'C' },
+  { id: 3019, text: "我在消费时会仔细记账", trait: 'C' },
+  { id: 3020, text: "我倾向于完成一件事后再开始下一件", trait: 'C' },
+  // E — 外向性 (10题)
+  { id: 3021, text: "在社交场合中，我是主动发起话题的人", trait: 'E' },
+  { id: 3022, text: "我喜欢交新朋友", trait: 'E' },
+  { id: 3023, text: "独处太久会让我感到无聊和不安", trait: 'E' },
+  { id: 3024, text: "在人群中时我感到精力充沛", trait: 'E' },
+  { id: 3025, text: "我喜欢在会议上发言", trait: 'E' },
+  { id: 3026, text: "我经常笑并且容易感到快乐", trait: 'E' },
+  { id: 3027, text: "我说话比较大声和热情", trait: 'E' },
+  { id: 3028, text: "我喜欢参加派对和大型聚会", trait: 'E' },
+  { id: 3029, text: "我会主动与人眼神接触并微笑", trait: 'E' },
+  { id: 3030, text: "社交之后我感到满足而非疲惫", trait: 'E' },
+  // A — 宜人性 (10题)
+  { id: 3031, text: "我很容易原谅他人的过错", trait: 'A' },
+  { id: 3032, text: "我对他人的感受有强烈共情", trait: 'A' },
+  { id: 3033, text: "在团队中我能很好地配合他人", trait: 'A' },
+  { id: 3034, text: "陌生人向我求助时我愿意帮忙", trait: 'A' },
+  { id: 3035, text: "我倾向于相信大多数人是善良的", trait: 'A' },
+  { id: 3036, text: "我会为了避免冲突而让步", trait: 'A' },
+  { id: 3037, text: "我关心他人的感受多于自己的利益", trait: 'A' },
+  { id: 3038, text: "我能理解不同立场的人", trait: 'A' },
+  { id: 3039, text: "我享受帮助他人带来的满足感", trait: 'A' },
+  { id: 3040, text: "我愿意花时间倾听朋友的问题", trait: 'A' },
+  // N — 神经质 (10题)
+  { id: 3041, text: "我经常感到紧张和焦虑", trait: 'N' },
+  { id: 3042, text: "我的情绪变化比较频繁", trait: 'N' },
+  { id: 3043, text: "我会为小事而感到烦恼", trait: 'N' },
+  { id: 3044, text: "我在压力下容易失控", trait: 'N' },
+  { id: 3045, text: "我容易陷入负面思考", trait: 'N' },
+  { id: 3046, text: "他人的评价会影响我的情绪", trait: 'N' },
+  { id: 3047, text: "我常常担心可能会发生的坏事", trait: 'N' },
+  { id: 3048, text: "我感到压力大时会失眠", trait: 'N' },
+  { id: 3049, text: "挫折会让我消沉好几天", trait: 'N' },
+  { id: 3050, text: "我对自己要求很高，容易自责", trait: 'N' },
+];
+
+// ============================================================
+// 大五人格 简版 (25题，每维度5题)
+// ============================================================
+const bigfiveShortQuestions: Question[] = [
+  { id: 3101, text: "我对艺术和文化有广泛的兴趣", trait: 'O' },
+  { id: 3102, text: "我喜欢尝试新的体验", trait: 'O' },
+  { id: 3103, text: "我充满好奇心和求知欲", trait: 'O' },
+  { id: 3104, text: "我善于用创新的思维方式解决问题", trait: 'O' },
+  { id: 3105, text: "我认为接受多元观点很重要", trait: 'O' },
+  { id: 3106, text: "我做事认真负责，能坚持到底", trait: 'C' },
+  { id: 3107, text: "我的生活有明确的目标和计划", trait: 'C' },
+  { id: 3108, text: "我是一个可靠的人，说到做到", trait: 'C' },
+  { id: 3109, text: "我喜欢保持环境的整洁有序", trait: 'C' },
+  { id: 3110, text: "我会提前考虑事情的后果", trait: 'C' },
+  { id: 3111, text: "我善于交际，喜欢与人互动", trait: 'E' },
+  { id: 3112, text: "我在团体中通常很活跃", trait: 'E' },
+  { id: 3113, text: "我乐观开朗，常常保持积极态度", trait: 'E' },
+  { id: 3114, text: "我喜欢成为注意力的中心", trait: 'E' },
+  { id: 3115, text: "我善于表达自己的感受和想法", trait: 'E' },
+  { id: 3116, text: "我尊重和关心他人的感受", trait: 'A' },
+  { id: 3117, text: "我倾向于相信他人的好意", trait: 'A' },
+  { id: 3118, text: "我乐于与不同背景的人合作", trait: 'A' },
+  { id: 3119, text: "我避免批评或贬低他人", trait: 'A' },
+  { id: 3120, text: "我会为团队利益牺牲个人利益", trait: 'A' },
+  { id: 3121, text: "我有时会感到情绪低落", trait: 'N' },
+  { id: 3122, text: "不确性让我感到不安", trait: 'N' },
+  { id: 3123, text: "过度的压力会影响我的工作表现", trait: 'N' },
+  { id: 3124, text: "我会因为你与他人的矛盾而焦虑", trait: 'N' },
+  { id: 3125, text: "一些小事也会让我心情波动", trait: 'N' },
+];
+
+// ============================================================
+// DISC (28题，每维度7题)
+// ============================================================
+const discQuestions: Question[] = [
+  // D — 支配型
+  { id: 4001, text: "我喜欢直接了当地表达自己的观点", trait: 'D' },
+  { id: 4002, text: "做决定时我果断迅速，不喜欢拖泥带水", trait: 'D' },
+  { id: 4003, text: "我享受竞争并渴望获胜", trait: 'D' },
+  { id: 4004, text: "我在团队中自然而然会主导局面", trait: 'D' },
+  { id: 4005, text: "我更喜欢讨论'要做什么'而非'怎么做'", trait: 'D' },
+  { id: 4006, text: "面对挑战时我感到兴奋", trait: 'D' },
+  { id: 4007, text: "我能够直接而坦率地处理矛盾和冲突", trait: 'D' },
+  // I — 影响型
+  { id: 4008, text: "我喜欢与人交往并在人群中感到自在", trait: 'I' },
+  { id: 4009, text: "我善于用热情和幽默感染他人", trait: 'I' },
+  { id: 4010, text: "我享受在众人面前做演讲或表演", trait: 'I' },
+  { id: 4011, text: "我乐观积极，相信事情会朝好的方向发展", trait: 'I' },
+  { id: 4012, text: "我喜欢结交新朋友和建立人脉", trait: 'I' },
+  { id: 4013, text: "我善于说服他人接受我的观点", trait: 'I' },
+  { id: 4014, text: "我更喜欢活跃开放的工作环境", trait: 'I' },
+  // S — 稳健型
+  { id: 4015, text: "我喜欢有计划、有节奏的工作方式", trait: 'S' },
+  { id: 4016, text: "我是一个很好的倾听者", trait: 'S' },
+  { id: 4017, text: "我不喜欢突如其来的变化", trait: 'S' },
+  { id: 4018, text: "我在团队中倾向于支持和配合", trait: 'S' },
+  { id: 4019, text: "与对质相比，我更倾向寻找一致同意的方法", trait: 'S' },
+  { id: 4020, text: "我重视并维持长期稳定的人际关系", trait: 'S' },
+  { id: 4021, text: "做决定前我会考虑每个人的感受", trait: 'S' },
+  // C — 谨慎型
+  { id: 4022, text: "我注重细节和精确性", trait: 'C' },
+  { id: 4023, text: "做决定前我会收集数据和证据", trait: 'C' },
+  { id: 4024, text: "我倾向于遵循规则和流程", trait: 'C' },
+  { id: 4025, text: "我喜欢有逻辑、有清晰标准的评估", trait: 'C' },
+  { id: 4026, text: "我倾向于先思考后行动", trait: 'C' },
+  { id: 4027, text: "我对工作质量有非常高的标准", trait: 'C' },
+  { id: 4028, text: "我发现他人的逻辑漏洞比较容易", trait: 'C' },
+];
+
+// ============================================================
+// DogTI 狗狗人格 (24题，8种狗狗各3题)
+// ============================================================
+const dogtiQuestions: Question[] = [
+  { id: 5001, text: "我对任何人都很友好，即使是第一次见面的人", trait: 'golden' },
+  { id: 5002, text: "朋友有困难时我会第一时间出现", trait: 'golden' },
+  { id: 5003, text: "我很容易原谅别人的过错", trait: 'golden' },
+  { id: 5004, text: "我精力旺盛，喜欢到处跑动和探索", trait: 'husky' },
+  { id: 5005, text: "我经常有一些搞怪的行为让大家笑出声", trait: 'husky' },
+  { id: 5006, text: "我做事有时会冲动，不太考虑后果", trait: 'husky' },
+  { id: 5007, text: "我走到哪里都很受欢迎，有好人缘", trait: 'corgi' },
+  { id: 5008, text: "我的可爱是天生属性，大家总是想照顾我", trait: 'corgi' },
+  { id: 5009, text: "我很享受在人群中被关注的感觉", trait: 'corgi' },
+  { id: 5010, text: "我对不熟的人比较冷淡，但熟了之后很粘人", trait: 'shiba' },
+  { id: 5011, text: "我有自己的原则和底线，不轻易妥协", trait: 'shiba' },
+  { id: 5012, text: "我喜欢独处，不太依赖他人的关注", trait: 'shiba' },
+  { id: 5013, text: "我学东西很快，常有新点子", trait: 'border' },
+  { id: 5014, text: "我喜欢动脑筋解决问题", trait: 'border' },
+  { id: 5015, text: "如果太无聊我会自己找事情做", trait: 'border' },
+  { id: 5016, text: "我注重外在形象和个人品味", trait: 'poodle' },
+  { id: 5017, text: "我喜欢精致漂亮的东西", trait: 'poodle' },
+  { id: 5018, text: "我给人第一印象往往是优雅得体", trait: 'poodle' },
+  { id: 5019, text: "我看起来很严肃但其实内心很柔软", trait: 'bulldog' },
+  { id: 5020, text: "我做事稳重可靠，值得信赖", trait: 'bulldog' },
+  { id: 5021, text: "我认准了就不会轻易改变", trait: 'bulldog' },
+  { id: 5022, text: "我个子小小但胆子很大", trait: 'chihuahua' },
+  { id: 5023, text: "我对亲近的人非常依赖和保护", trait: 'chihuahua' },
+  { id: 5024, text: "我会为了自己在乎的人挺身而出", trait: 'chihuahua' },
+];
+
+// ============================================================
+// 动物系人格 (30题，8种动物各~4题)
+// ============================================================
+const animalQuestions: Question[] = [
+  { id: 6001, text: "在群体中，我经常自然而然地成为领导者", trait: 'lion' },
+  { id: 6002, text: "我有强烈的责任感和使命感", trait: 'lion' },
+  { id: 6003, text: "面对困难时我会挺身而出保护大家", trait: 'lion' },
+  { id: 6004, text: "我习惯享受被尊重的感觉", trait: 'lion' },
+  { id: 6005, text: "我善于社交，能和任何人聊得来", trait: 'dolphin' },
+  { id: 6006, text: "我重视团队合作，乐于分享荣誉", trait: 'dolphin' },
+  { id: 6007, text: "我沟通能力出色，常化解矛盾", trait: 'dolphin' },
+  { id: 6008, text: "我对人和事物都有强烈的好奇心", trait: 'dolphin' },
+  { id: 6009, text: "我做事目标明确，不拘小节", trait: 'eagle' },
+  { id: 6010, text: "我习惯从宏观角度考虑问题", trait: 'eagle' },
+  { id: 6011, text: "我喜欢独立工作而非依赖他人", trait: 'eagle' },
+  { id: 6012, text: "我对自己有很高的期许", trait: 'eagle' },
+  { id: 6013, text: "我认为团结是力量，重视团队", trait: 'wolf' },
+  { id: 6014, text: "我对圈内人无比忠诚", trait: 'wolf' },
+  { id: 6015, text: "我善于策略思考，做事有规划", trait: 'wolf' },
+  { id: 6016, text: "我做任何事都会考虑对团队的影响", trait: 'wolf' },
+  { id: 6017, text: "我需要充分的个人空间和自由", trait: 'cat_animal' },
+  { id: 6018, text: "我不轻易表达情感，但内心丰富敏锐", trait: 'cat_animal' },
+  { id: 6019, text: "我喜欢按自己的节奏生活", trait: 'cat_animal' },
+  { id: 6020, text: "我有自己独特的审美和品味", trait: 'cat_animal' },
+  { id: 6021, text: "我对环境和他人情绪非常敏感", trait: 'rabbit' },
+  { id: 6022, text: "我喜欢和谐舒适的氛围，讨厌冲突", trait: 'rabbit' },
+  { id: 6023, text: "我做事细心周到，考虑周全", trait: 'rabbit' },
+  { id: 6024, text: "我倾向于回避风险，做稳妥的选择", trait: 'rabbit' },
+  { id: 6025, text: "我善于变通、灵活应变", trait: 'fox' },
+  { id: 6026, text: "我能快速找到解决问题的最佳路径", trait: 'fox' },
+  { id: 6027, text: "我善于观察和分析别人的动机", trait: 'fox' },
+  { id: 6028, text: "我说话有分寸，知道什么时候该说什么", trait: 'fox' },
+  { id: 6029, text: "我外表也许迟缓，但内在力量强大", trait: 'bear' },
+  { id: 6030, text: "我给人踏实可靠的安全感", trait: 'bear' },
+];
+
+// ============================================================
+// 猫咪人格 (20题，8种猫咪各~3题)
+// ============================================================
+const catQuestions: Question[] = [
+  { id: 7001, text: "我喜欢优雅舒适的生活，愿意花时间打理自己", trait: 'persian' },
+  { id: 7002, text: "安静的环境让我感到安宁", trait: 'persian' },
+  { id: 7003, text: "我享受被照顾和宠爱的感觉", trait: 'persian' },
+  { id: 7004, text: "我善于表达，有很多想法想要分享", trait: 'siamese' },
+  { id: 7005, text: "人们说我话多，但我觉得沟通很重要", trait: 'siamese' },
+  { id: 7006, text: "我喜欢和不同类型的人交流", trait: 'siamese' },
+  { id: 7007, text: "我性格温顺，不喜欢与人起冲突", trait: 'british' },
+  { id: 7008, text: "我看起来圆润随和，但其实有底线", trait: 'british' },
+  { id: 7009, text: "我享受安静陪伴胜过喧闹派对", trait: 'british' },
+  { id: 7010, text: "我体内充满能量，坐不住", trait: 'bengal' },
+  { id: 7011, text: "我有冒险精神，喜欢尝试极限运动", trait: 'bengal' },
+  { id: 7012, text: "一成不变的生活让我感到窒息", trait: 'bengal' },
+  { id: 7013, text: "我对每个人都很温柔亲切", trait: 'ragdoll' },
+  { id: 7014, text: "朋友们都说我是治愈系的人", trait: 'ragdoll' },
+  { id: 7015, text: "基本上别人说什么我都会答应", trait: 'ragdoll' },
+  { id: 7016, text: "我与众不同，不随波逐流", trait: 'sphynx' },
+  { id: 7017, text: "我不在乎别人的眼光，做自己最重要", trait: 'sphynx' },
+  { id: 7018, text: "我的品味和审美比较独特", trait: 'sphynx' },
+  { id: 7019, text: "我有点肉肉的，但我的性格让人更喜欢我", trait: 'orange' },
+  { id: 7020, text: "朋友们都爱找我一起吃饭聊天", trait: 'orange' },
+];
+
+// ============================================================
+// 暗黑三角人格 (27题，每种特质9题)
+// ============================================================
+const darkTriadQuestions: Question[] = [
+  // 自恋
+  { id: 8001, text: "我认为自己在很多方面比大多数人更优秀", trait: 'narcissism', group: '自恋' },
+  { id: 8002, text: "我渴望得到他人的赞美和认可", trait: 'narcissism', group: '自恋' },
+  { id: 8003, text: "我注重自己的外表和形象", trait: 'narcissism', group: '自恋' },
+  { id: 8004, text: "我认为自己应该享有特殊待遇", trait: 'narcissism', group: '自恋' },
+  { id: 8005, text: "我享受成为众人焦点的时刻", trait: 'narcissism', group: '自恋' },
+  { id: 8006, text: "我觉得普通人很难理解我的想法", trait: 'narcissism', group: '自恋' },
+  { id: 8007, text: "在社交场合中，我会展示自己最好的一面", trait: 'narcissism', group: '自恋' },
+  { id: 8008, text: "我经常想成名或获得很高的社会地位", trait: 'narcissism', group: '自恋' },
+  { id: 8009, text: "当我没有得到应有的认可时会感到愤怒", trait: 'narcissism', group: '自恋' },
+  // 马基雅维利主义
+  { id: 8010, text: "在需要的时候，我会策略性地掩饰真实想法", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8011, text: "要达成目标，有时候需要用些小手段", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8012, text: "我相信大多数人会为自己利益而不择手段", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8013, text: "在谈判中，信息不对等是最有力的武器", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8014, text: "我会刻意经营对他人的印象", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8015, text: "坦率不一定是最好的策略，有时迂回更有效", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8016, text: "要想成功，人情关系有时比能力更重要", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8017, text: "我很少意气用事，利益最大化是我的原则", trait: 'machiavellian', group: '马基雅维利' },
+  { id: 8018, text: "我善于在人际关系中找到自己的优势位置", trait: 'machiavellian', group: '马基雅维利' },
+  // 精神病态
+  { id: 8019, text: "我在高压环境下反而更冷静", trait: 'psychopathy', group: '精神病态' },
+  { id: 8020, text: "做决定时我很少被情感左右", trait: 'psychopathy', group: '精神病态' },
+  { id: 8021, text: "我有时会为了刺激而做一些冒险的事情", trait: 'psychopathy', group: '精神病态' },
+  { id: 8022, text: "我不太会为他人的不幸感到难过", trait: 'psychopathy', group: '精神病态' },
+  { id: 8023, text: "我善于保持冷静而人们往往看不出我在想什么", trait: 'psychopathy', group: '精神病态' },
+  { id: 8024, text: "我认为有些规则太死板了，没必要遵守", trait: 'psychopathy', group: '精神病态' },
+  { id: 8025, text: "我可以在需要的时候毫不犹豫地做出艰难决定", trait: 'psychopathy', group: '精神病态' },
+  { id: 8026, text: "恐惧很少能阻止我做想做的事", trait: 'psychopathy', group: '精神病态' },
+  { id: 8027, text: "遇到危险时我能够快速果断地行动", trait: 'psychopathy', group: '精神病态' },
+];
+
+// ============================================================
+// 导出题库
+// ============================================================
 export const questionBank: QuestionBank = {
-  simplified: simplifiedQuestions,
-  cognitive: cognitiveQuestions,
+  'mbti_simplified': mbtiSimplifiedQuestions,
+  'mbti_cognitive': mbtiCognitiveQuestions,
+  'enneagram': enneagramQuestions,
+  'enneagram_advanced': enneagramAdvancedQuestions,
+  'bigfive': bigfiveQuestions,
+  'bigfive_short': bigfiveShortQuestions,
+  'disc': discQuestions,
+  'dogti': dogtiQuestions,
+  'animal': animalQuestions,
+  'cat': catQuestions,
+  'dark_triad': darkTriadQuestions,
 };

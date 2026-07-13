@@ -1,64 +1,34 @@
-// MBTI Types and Dimensions
-export type MBTIDimension = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P';
-export type MBTIType = string; // 16 types like 'INTJ', 'ESFP', etc.
-
-// Cognitive Functions
-export type CognitiveFunction = 'Ne' | 'Ni' | 'Se' | 'Si' | 'Te' | 'Ti' | 'Fe' | 'Fi';
-
-// Test Types
-export type TestType = 'simplified' | 'cognitive';
-
-// Question Structure
+// 通用问题结构
 export interface Question {
   id: number;
   text: string;
-  dimension?: MBTIDimension; // For simplified test
-  cognitiveFunction?: CognitiveFunction; // For cognitive test
-  reverse?: boolean; // If true, reverse the scoring
+  dimension?: string;       // 维度标签（按测试类型变化）
+  cognitiveFunction?: string;
+  trait?: string;           // 大五/DISC/九型等
+  reverse?: boolean;        // 反向计分
+  group?: string;           // 暗黑三角等分组标签
 }
 
-// Answer Structure
 export interface Answer {
   questionId: number;
-  score: number; // 1-5 (Likert scale)
+  score: number; // 1-5
 }
 
-// Test Session State (passed in each call for stateless design)
 export interface TestSession {
-  testType: TestType;
+  testType: string;
   answers: Answer[];
   currentQuestionIndex: number;
 }
 
-// Test Result
 export interface TestResult {
-  mbtiType: MBTIType;
-  dimensionScores?: {
-    E: number;
-    I: number;
-    S: number;
-    N: number;
-    T: number;
-    F: number;
-    J: number;
-    P: number;
-  };
-  cognitiveFunctionScores?: {
-    Ne: number;
-    Ni: number;
-    Se: number;
-    Si: number;
-    Te: number;
-    Ti: number;
-    Fe: number;
-    Fi: number;
-  };
-  functionStack?: CognitiveFunction[];
+  type: string;              // 最终类型代码
+  typeName?: string;         // 类型名称
+  category?: string;         // 所属大类
+  scores: Record<string, number>; // 各维度得分
+  extra?: Record<string, any>;    // 额外信息（翼型、副型、副属等）
   description: string;
 }
 
-// Question Bank
-export interface QuestionBank {
-  simplified: Question[];
-  cognitive: Question[];
-}
+// 题库索引
+export type QuestionBank = Record<string, Question[]>;
+

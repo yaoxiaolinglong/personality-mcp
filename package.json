@@ -1,48 +1,25 @@
 {
-  "name": "mbti-mcp",
+  "name": "personality-mcp",
   "version": "1.0.0",
-  "description": "MCP server for MBTI personality testing with AI assistance",
+  "description": "MCP server for multi-type personality testing — MBTI, Enneagram, Big Five, DISC, DogTI, Animal, Cat, Dark Triad",
   "type": "module",
-  "main": "dist/index.js",
-  "bin": {
-    "mbti-mcp": "dist/index.js"
-  },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
+  "bin": "./dist/index.js",
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
-    "watch": "tsc --watch",
-    "prepare": "npm run build"
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
   },
-  "keywords": [
-    "mcp",
-    "mbti",
-    "personality-test",
-    "ai",
-    "model-context-protocol",
-    "personality-assessment"
-  ],
-  "author": "",
+  "keywords": ["mcp", "personality", "mbti", "enneagram", "big-five", "disc", "personality-test", "ai"],
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/wenyili/mbti-mcp.git"
-  },
-  "homepage": "https://github.com/wenyili/mbti-mcp#readme",
-  "bugs": {
-    "url": "https://github.com/wenyili/mbti-mcp/issues"
-  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "tsx": "^4.0.0",
     "typescript": "^5.7.2"
   },
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "engines": { "node": ">=18.0.0" }
 }
