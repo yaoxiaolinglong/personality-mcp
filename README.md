@@ -1,196 +1,55 @@
-# MBTI MCP Server
+# Personality MCP Server
 
-一个用于MBTI人格测试的MCP服务器，支持AI助手引导用户完成人格测试并给出结果分析。
+多类型人格测试 MCP 服务器 — 基于 [mbti-mcp](https://github.com/wenyili/mbti-mcp) 扩展。
 
-## 功能特性
+> **NPM**: https://www.npmjs.com/package/personality-mcp
+> **GitHub**: https://github.com/yaoxiaolinglong/personality-mcp
 
-- **两种测试模式**
-  - 简化版（28题）：基于四个维度（E/I, S/N, T/F, J/P）的快速测试
-  - 认知功能版（48题）：基于Jung的8种认知功能的深度测试
+## 11 种测试
 
-- **无状态设计**：所有测试状态通过JSON在工具调用间传递，无需服务端持久化
+| 测试 | 题数 | 类型数 | 说明 |
+|------|------|--------|------|
+| **MBTI 简化版** | 28 | 16 | E/I S/N T/F J/P 四维度 |
+| **MBTI 认知功能版** | 48 | 16 | Jung 8种认知功能深度分析 |
+| **九型人格** | 36 | 9 | 含翼型分析 |
+| **九型人格深度版** | 72 | 9 | 含翼型和副型详细分析 |
+| **大五人格 (OCEAN)** | 50 | — | 开放性/尽责性/外向性/宜人性/神经质 |
+| **大五人格简版** | 25 | — | 快速 OCEAN |
+| **DISC** | 28 | 4 | 支配/影响/稳健/谨慎 行为风格 |
+| **DogTI 狗狗人格** | 24 | 8 | 金毛/哈士奇/柯基/柴犬/边牧/贵宾/斗牛/吉娃娃 |
+| **动物系人格** | 30 | 8 | 狮子/海豚/老鹰/狼/猫/兔子/狐狸/熊 |
+| **猫咪人格** | 20 | 8 | 波斯/暹罗/英短/豹猫/布偶/无毛/橘猫/奶牛 |
+| **暗黑三角** | 27 | 3 | 自恋/马基雅维利/精神病态 |
 
-- **完整的测试流程**
-  - 开始测试并选择类型
-  - 逐题回答（1-5分李克特量表）
-  - 查询测试进度
-  - 计算最终MBTI类型
-
-## 配置
-
-### 方式1：使用npx（推荐，无需安装）
-
-在MCP客户端配置文件中添加（如 Claude Desktop 的 `claude_desktop_config.json`）：
-
-```json
-{
-  "mcpServers": {
-    "mbti": {
-      "command": "npx",
-      "args": ["-y", "mbti-mcp"]
-    }
-  }
-}
-```
-
-### 方式2：全局安装
+## 快速开始
 
 ```bash
-npm install -g mbti-mcp
+npx -y personality-mcp
 ```
 
-然后在MCP配置文件中添加：
+## LibreChat 集成
 
-```json
-{
-  "mcpServers": {
-    "mbti": {
-      "command": "mbti-mcp"
-    }
-  }
-}
+```yaml
+mcpServers:
+  personality:
+    type: stdio
+    command: npx
+    args:
+      - -y
+      - personality-mcp
+    timeout: 60000
 ```
 
-### 方式3：从源码安装
+## MCP 工具
 
-```bash
-git clone https://github.com/wenyili/mbti-mcp.git
-cd mbti-mcp
-pnpm install
-pnpm build
-```
-
-在MCP配置文件中添加：
-
-```json
-{
-  "mcpServers": {
-    "mbti": {
-      "command": "node",
-      "args": ["<项目路径>/dist/index.js"]
-    }
-  }
-}
-```
-
-注意：将 `<项目路径>` 替换为你的实际项目路径。
-
-## 使用方法
-
-### 1. 开始测试
-
-使用 `start_mbti_test` 工具，选择测试类型：
-
-```json
-{
-  "testType": "simplified"
-}
-```
-
-或
-
-```json
-{
-  "testType": "cognitive"
-}
-```
-
-服务器将返回第一道题目和测试会话状态（session）。
-
-### 2. 回答问题
-
-使用 `answer_question` 工具提交答案：
-
-```json
-{
-  "session": { /* 上一步返回的session对象 */ },
-  "score": 4
-}
-```
-
-评分标准：
-- 1 = 强烈不同意
-- 2 = 不同意
-- 3 = 中立
-- 4 = 同意
-- 5 = 强烈同意
-
-服务器将返回下一道题目和更新后的session。
-
-### 3. 查询进度（可选）
-
-使用 `get_progress` 工具查看当前进度：
-
-```json
-{
-  "session": { /* 当前的session对象 */ }
-}
-```
-
-### 4. 计算结果
-
-完成所有题目后，使用 `calculate_mbti_result` 工具：
-
-```json
-{
-  "session": { /* 包含所有答案的session对象 */ }
-}
-```
-
-服务器将返回：
-- MBTI类型（如INTJ、ENFP等）
-- 各维度或认知功能的得分
-- 类型描述
-
-## AI助手使用示例
-
-用户可以这样与AI助手交互：
-
-```
-用户：我想做一个MBTI测试
-AI：好的！我们提供两种测试：
-    1. 简化版（28题）- 快速评估
-    2. 认知功能版（48题）- 深度分析
-    你想选择哪一种？
-
-用户：简化版
-AI：[调用 start_mbti_test]
-    测试已开始！第1题：我在社交聚会上感到精力充沛
-    请从1-5分选择你的同意程度...
-
-用户：4分
-AI：[调用 answer_question]
-    答案已记录。第2题：独处时我能更好地恢复精力...
-```
-
-## 项目结构
-
-```
-mbti/
-├── src/
-│   ├── index.ts          # MCP服务器主文件
-│   ├── types.ts          # TypeScript类型定义
-│   ├── questions.ts      # 题库数据
-│   └── calculator.ts     # MBTI类型计算算法
-├── dist/                 # 编译输出
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-## 技术栈
-
-- TypeScript
-- @modelcontextprotocol/sdk
-- Node.js
-
-## 16种MBTI类型
-
-- **分析师**: INTJ(建筑师), INTP(逻辑学家), ENTJ(指挥官), ENTP(辩论家)
-- **外交官**: INFJ(提倡者), INFP(调停者), ENFJ(主人公), ENFP(竞选者)
-- **守护者**: ISTJ(物流师), ISFJ(守卫者), ESTJ(总经理), ESFJ(执政官)
-- **探险家**: ISTP(鉴赏家), ISFP(探险家), ESTP(企业家), ESFP(表演者)
+| 工具 | 说明 |
+|------|------|
+| `list_tests` | 列出所有测试类型 |
+| `start_test(testType)` | 开始测试，返回第一题和 session |
+| `answer_question(session, score)` | 答题 (1-5分)，返回下一题 |
+| `get_progress(session)` | 查看进度 |
+| `calculate_result(session)` | 计算最终结果 |
 
 ## 许可证
 
-MIT
+MIT — 基于 [wenyili/mbti-mcp](https://github.com/wenyili/mbti-mcp)
